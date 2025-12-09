@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Platillos{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="fa-solid fa-bowl-food"></i> Platillos</h2>
+        <a href="{{ url_for('dishes.create_dish') }}" class="btn btn-success">
+            <i class="fa-solid fa-plus"></i> Nuevo Platillo
+        </a>
+    </div>
+
+    <div class="row">
+        {% for dish in dishes %}
+        <div class="col-md-4">
+            <div class="card mb-4 shadow-sm">
+
+                <!-- Imagen -->
+                {% if dish.image %}
+                <img src="{{ url_for('static', filename='uploads/' ~ dish.image) }}"
+                     class="card-img-top"
+                     style="height:180px;object-fit:cover;">
+                {% else %}
+                <div class="bg-light text-center py-5 text-muted">
+                    <i class="fa-solid fa-image fa-3x"></i>
+                    <p>Sin imagen</p>
+                </div>
+                {% endif %}
+
+                <div class="card-body">
+
+                    <!-- Nombre y categoría -->
+                    <h5 class="card-title">{{ dish.name }}</h5>
+                    <p class="text-muted mb-1">
+                        <i class="fa-solid fa-tag"></i> {{ dish.category if dish.category else 'Sin categoría' }}
+                    </p>
+
+                    <!-- Descripción -->
+                    {% if dish.description %}
+                    <p style="height:60px;overflow:hidden;">{{ dish.description }}</p>
+                    {% else %}
+                    <p class="text-muted" style="height:60px;">Sin descripción</p>
+                    {% endif %}
+
+                    <!-- Precio -->
+                    <h5 class="text-primary mb-3">
+                        ${{ "%.2f"|format(dish.price) }}
+                    </h5>
+
+                    <!-- Botones -->
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ url_for('dishes.edit_dish', dish_id=dish.id) }}"
+                           class="btn btn-primary btn-sm">
+                            <i class="fa-solid fa-pen"></i> Editar
+                        </a>
+
+                        <a href="{{ url_for('dishes.delete_dish', dish_id=dish.id) }}"
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('¿Eliminar este platillo?');">
+                            <i class="fa-solid fa-trash"></i> Eliminar
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+{% endblock %}

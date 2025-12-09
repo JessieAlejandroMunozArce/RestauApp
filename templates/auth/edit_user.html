@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Editar Usuario{% endblock %}
+
+{% block content %}
+<div class="container mt-4" style="max-width: 500px;">
+    <div class="card shadow p-4">
+        <h3 class="mb-3">Editar Usuario</h3>
+
+        <form method="POST">
+            <label>Usuario</label>
+            <input type="text" name="username" class="form-control mb-3" value="{{ user.username }}" required>
+
+            <label>Rol</label>
+            <select name="role" class="form-control mb-4">
+                <option value="admin" {% if user.role == "admin" %}selected{% endif %}>Admin</option>
+                <option value="staff" {% if user.role == "staff" %}selected{% endif %}>Staff</option>
+            </select>
+
+            <button class="btn btn-success w-100">Guardar cambios</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

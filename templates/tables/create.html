@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Nueva Mesa{% endblock %}
+
+{% block content %}
+<div class="container mt-4" style="max-width:500px;">
+    <div class="card p-4 shadow">
+
+        <h3 class="mb-3">Registrar Mesa</h3>
+
+        <form method="POST">
+
+            <label>Número de Mesa</label>
+            <input type="number" name="number" class="form-control mb-3" required>
+
+            <label>Estatus</label>
+            <select name="status" class="form-control mb-4">
+                <option value="Libre">Libre</option>
+                <option value="Ocupada">Ocupada</option>
+                <option value="Reservada">Reservada</option>
+                <option value="Limpieza">Limpieza</option>
+            </select>
+
+            <button class="btn btn-primary w-100">Guardar</button>
+
+        </form>
+
+    </div>
+</div>
+{% endblock %}

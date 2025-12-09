@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Mesas{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h2 class="mb-3">Mesas</h2>
+
+    {% if current_user.role == 'admin' %}
+    <a href="{{ url_for('table.create_table') }}" class="btn btn-primary mb-3">
+        Nueva Mesa
+    </a>
+    {% endif %}
+
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Número</th>
+                <th>Estatus</th>
+                {% if current_user.role == 'admin' %}
+                    <th>Acciones</th>
+                {% endif %}
+            </tr>
+        </thead>
+
+        <tbody>
+        {% for t in tables %}
+            <tr>
+                <td>{{ t.number }}</td>
+                <td>{{ t.status }}</td>
+
+                {% if current_user.role == 'admin' %}
+                <td>
+                    <a href="{{ url_for('table.edit_table', table_id=t.id) }}" class="btn btn-warning btn-sm">
+                        Editar
+                    </a>
+
+                    <form method="POST"
+                          action="{{ url_for('table.delete_table', table_id=t.id) }}"
+                          style="display:inline-block;">
+                        <button class="btn btn-danger btn-sm"
+                                onclick="return confirm('¿Eliminar mesa?');">
+                            Eliminar
+                        </button>
+                    </form>
+                </td>
+                {% endif %}
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+{% endblock %}

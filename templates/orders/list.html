@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Órdenes{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h2 class="mb-3">Órdenes registradas</h2>
+
+    <a href="{{ url_for('orders.select_table') }}" class="btn btn-success mb-3">
+        Crear nueva orden
+    </a>
+
+    <table class="table table-bordered table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Mesa</th>
+                <th>Total</th>
+                <th>Estado orden</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for order in orders %}
+            <tr>
+                <td>{{ order.id }}</td>
+                <td>{{ order.table.number }}</td>
+                <td>${{ "%.2f"|format(order.total) }}</td>
+
+                <td>
+                    {% if order.status == "Abierta" %}
+                        <span class="badge bg-primary">Abierta</span>
+                    {% elif order.status == "Cerrada" %}
+                        <span class="badge bg-success">Cerrada</span>
+                    {% else %}
+                        <span class="badge bg-danger">Cancelada</span>
+                    {% endif %}
+                </td>
+
+                <td>
+
+                    {% if order.status == "Abierta" %}
+                        <!-- Ver -->
+                        <a href="{{ url_for('orders.view_order', order_id=order.id) }}"
+                           class="btn btn-primary btn-sm">
+                            Ver
+                        </a>
+
+                        <!-- Cerrar orden -->
+                        <a href="{{ url_for('orders.close_order', order_id=order.id) }}"
+                           class="btn btn-warning btn-sm">
+                            Cerrar
+                        </a>
+
+                        <!-- Cancelar orden -->
+                        <a href="{{ url_for('orders.cancel_order', order_id=order.id) }}"
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('¿Seguro que deseas cancelar esta orden?');">
+                            Cancelar
+                        </a>
+
+                    {% else %}
+                        <span class="text-muted">Sin acciones</span>
+                    {% endif %}
+
+                </td>
+
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    </table>
+
+</div>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Orden #{{ order.id }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h2 class="mb-3">
+        Orden #{{ order.id }} — Mesa {{ order.table.number }}
+    </h2>
+
+    <div class="card shadow-sm p-4 mb-4">
+
+        <h4 class="mb-3">Platillos</h4>
+
+        <ul class="list-group mb-3">
+            {% for item in order.items %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+
+                    <div>
+                        <strong>{{ item.dish.name }}</strong><br>
+                        <small class="text-muted">
+                            Cantidad: {{ item.quantity }} × ${{ "%.2f"|format(item.dish.price) }}
+                        </small>
+                    </div>
+
+                    <strong>${{ "%.2f"|format(item.quantity * item.dish.price) }}</strong>
+
+                </li>
+            {% endfor %}
+        </ul>
+
+        <h3 class="text-end">
+            Total: <strong>${{ "%.2f"|format(order.total) }}</strong>
+        </h3>
+    </div>
+
+    <div class="d-flex gap-2">
+        <a href="{{ url_for('orders.ticket', order_id=order.id) }}" class="btn btn-secondary">
+            <i class="fa-solid fa-receipt"></i> Ticket
+        </a>
+
+        <a href="{{ url_for('orders.close_order', order_id=order.id) }}" class="btn btn-warning">
+            <i class="fa-solid fa-lock"></i> Cerrar Orden
+        </a>
+
+        <a href="{{ url_for('orders.list_orders') }}" class="btn btn-outline-dark">
+            <i class="fa-solid fa-arrow-left"></i> Regresar
+        </a>
+    </div>
+
+</div>
+{% endblock %}

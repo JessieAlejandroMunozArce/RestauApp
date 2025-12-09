@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Usuarios{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Usuarios registrados</h2>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Usuario</th>
+            <th>Rol</th>
+            <th style="width: 180px;">Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for u in users %}
+        <tr>
+            <td>{{ u.id }}</td>
+            <td>{{ u.username }}</td>
+            <td>{{ u.role }}</td>
+            <td>
+                <a href="{{ url_for('auth.edit_user', user_id=u.id) }}" class="btn btn-sm btn-warning">
+                    Editar
+                </a>
+
+                <form action="{{ url_for('auth.delete_user', user_id=u.id) }}" method="POST" style="display:inline-block;">
+                    <button class="btn btn-sm btn-danger" onclick="return confirm('¿Eliminar usuario?')">
+                        Eliminar
+                    </button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

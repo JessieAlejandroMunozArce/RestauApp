@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Editar Platillo{% endblock %}
+
+{% block content %}
+<div class="container mt-4" style="max-width: 600px;">
+    <div class="card p-4 shadow">
+
+        <h2 class="mb-4">Editar Platillo</h2>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            <!-- Nombre -->
+            <label class="form-label">Nombre</label>
+            <input type="text" name="name" class="form-control mb-3" value="{{ dish.name }}" required>
+
+            <!-- Descripción -->
+            <label class="form-label">Descripción</label>
+            <textarea name="description" class="form-control mb-3" rows="3">{{ dish.description }}</textarea>
+
+            <!-- Precio -->
+            <label class="form-label">Precio</label>
+            <input type="number" step="0.01" name="price" class="form-control mb-3" value="{{ dish.price }}" required>
+
+            <!-- Categoría -->
+            <label class="form-label">Categoría</label>
+            <input type="text" name="category" class="form-control mb-3" value="{{ dish.category }}">
+
+            <!-- Imagen -->
+            <label class="form-label">Nueva imagen (opcional)</label>
+            <input type="file" name="image" class="form-control mb-3">
+
+            {% if dish.image %}
+            <p class="text-muted">Imagen actual:</p>
+            <img src="{{ url_for('static', filename='uploads/' ~ dish.image) }}"
+                 style="width:150px;border-radius:5px;" class="mb-3">
+            {% endif %}
+
+            <button class="btn btn-primary w-100">Guardar Cambios</button>
+        </form>
+
+    </div>
+</div>
+{% endblock %}

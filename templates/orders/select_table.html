@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Seleccionar Mesa{% endblock %}
+
+{% block content %}
+<h2><i class="fa-solid fa-chair"></i> Selecciona una Mesa</h2>
+
+<div class="row mt-4">
+    {% for table in tables %}
+    <div class="col-md-3">
+        <a href="{{ url_for('orders.create_order', table_id=table.id) }}" style="text-decoration:none;">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <h3>Mesa {{ table.number }}</h3>
+
+                    {% if table.status == "Libre" %}
+                        <span class="badge bg-success">Libre</span>
+                    {% elif table.status == "Ocupada" %}
+                        <span class="badge bg-warning text-dark">Ocupada</span>
+                    {% else %}
+                        <span class="badge bg-info text-dark">Pagada</span>
+                    {% endif %}
+                </div>
+            </div>
+        </a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

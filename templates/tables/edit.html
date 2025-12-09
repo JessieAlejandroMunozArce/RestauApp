@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Editar Mesa{% endblock %}
+
+{% block content %}
+<div class="container mt-4" style="max-width:500px;">
+    <div class="card p-4 shadow">
+
+        <h3 class="mb-3">Editar Mesa</h3>
+
+        <form method="POST">
+
+            <label>Número de Mesa</label>
+            <input type="number"
+                   class="form-control mb-3"
+                   name="number"
+                   value="{{ table.number }}"
+                   required>
+
+            <label>Estatus</label>
+            <select name="status" class="form-control mb-4">
+                <option value="Libre" {{ "selected" if table.status == "Libre" else "" }}>Libre</option>
+                <option value="Ocupada" {{ "selected" if table.status == "Ocupada" else "" }}>Ocupada</option>
+                <option value="Reservada" {{ "selected" if table.status == "Reservada" else "" }}>Reservada</option>
+                <option value="Limpieza" {{ "selected" if table.status == "Limpieza" else "" }}>Limpieza</option>
+            </select>
+
+            <button class="btn btn-primary w-100">Guardar Cambios</button>
+
+        </form>
+
+    </div>
+</div>
+{% endblock %}

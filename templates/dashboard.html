@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+{% if current_user.role == 'admin' %}
+<a href="{{ url_for('auth.register') }}" class="btn btn-primary mb-3">
+    Registrar nuevo usuario
+</a>
+{% endif %}
+
+
+<h2><i class="fa-solid fa-chart-line"></i> Dashboard</h2>
+<p class="text-muted">Resumen general de actividad</p>
+
+<div class="row mt-4">
+
+    <!-- Órdenes -->
+    <div class="col-md-3">
+        <div class="card shadow-sm text-center">
+            <div class="card-body">
+                <i class="fa-solid fa-receipt fa-2x text-primary"></i>
+                <h3 class="mt-2">{{ total_orders }}</h3>
+                <p>Órdenes registradas</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ingresos -->
+    <div class="col-md-3">
+        <div class="card shadow-sm text-center">
+            <div class="card-body">
+                <i class="fa-solid fa-dollar-sign fa-2x text-success"></i>
+                <h3 class="mt-2">${{ "%.2f"|format(total_revenue) }}</h3>
+                <p>Ingresos totales</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mesas activas -->
+    <div class="col-md-3">
+        <div class="card shadow-sm text-center">
+            <div class="card-body">
+                <i class="fa-solid fa-chair fa-2x text-warning"></i>
+                <h3 class="mt-2">{{ active_tables }}</h3>
+                <p>Mesas ocupadas</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Platillos vendidos -->
+    <div class="col-md-3">
+        <div class="card shadow-sm text-center">
+            <div class="card-body">
+                <i class="fa-solid fa-bowl-food fa-2x text-info"></i>
+                <h3 class="mt-2">{{ total_items }}</h3>
+                <p>Platillos vendidos</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
